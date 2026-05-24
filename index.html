@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Tryn</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient-shape ambient-shape--one" aria-hidden="true"></div>
+      <div class="ambient-shape ambient-shape--two" aria-hidden="true"></div>
+      <div class="ambient-shape ambient-shape--three" aria-hidden="true"></div>
+
+      <main class="app-shell" aria-label="Tryn mobile prototype">
+        <section class="screen screen--active screen--splash" data-screen="splash" aria-hidden="false">
+          <div class="screen__content screen__content--center">
+            <div class="brand-lockup">
+              <img class="brand-logo brand-logo--splash" src="images/tryn_logo.png" alt="Tryn logo" />
+              <p class="brand-name">Tryn</p>
+              <p class="brand-tagline">&ldquo;Making babies (or not)&rdquo;</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen screen--login" data-screen="login" aria-hidden="true">
+          <div class="login-background" aria-hidden="true">
+            <div class="login-background__blob login-background__blob--peach"></div>
+            <div class="login-background__blob login-background__blob--lavender"></div>
+            <div class="login-background__wave login-background__wave--left"></div>
+            <div class="login-background__wave login-background__wave--right"></div>
+            <div class="login-background__dots"></div>
+            <div class="login-background__sprig">
+              <span class="login-background__stem"></span>
+              <span class="login-background__leaf login-background__leaf--one"></span>
+              <span class="login-background__leaf login-background__leaf--two"></span>
+              <span class="login-background__leaf login-background__leaf--three"></span>
+              <span class="login-background__leaf login-background__leaf--four"></span>
+              <span class="login-background__leaf login-background__leaf--five"></span>
+            </div>
+          </div>
+
+          <div class="screen__content screen__content--login">
+            <header class="login-hero component-layout-root">
+              <img class="brand-logo brand-logo--login-hero" src="images/tryn_logo.png" alt="Tryn logo" />
+
+              <div class="login-hero__text">
+                <p class="eyebrow eyebrow--login">TRYN</p>
+                <h1 class="screen-title screen-title--login">Welcome to Tryn</h1>
+              </div>
+            </header>
+
+            <section class="surface-card surface-card--auth component-card-auth">
+              <div class="field-stack field-stack--auth">
+                <label class="field component-form-group">
+                  <span class="field__label field__label--auth component-text-field-label">Email or username</span>
+                  <span class="input-shell component-input">
+                    <span class="input-shell__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path
+                          d="M4 6.75A2.75 2.75 0 0 1 6.75 4h10.5A2.75 2.75 0 0 1 20 6.75v10.5A2.75 2.75 0 0 1 17.25 20H6.75A2.75 2.75 0 0 1 4 17.25V6.75Zm2.1.25 5.31 4.04a1 1 0 0 0 1.18 0L17.9 7"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                        />
+                      </svg>
+                    </span>
+                    <input
+                      id="auth-username"
+                      class="field__input field__input--auth"
+                      type="text"
+                      placeholder="Enter email or username"
+                      autocomplete="username"
+                    />
+                  </span>
+                </label>
+
+                <label class="field component-form-group">
+                  <span class="field__label field__label--auth component-text-field-label">Password</span>
+                  <span class="input-shell component-input component-input--password">
+                    <span class="input-shell__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path
+                          d="M8.5 10V7.75a3.5 3.5 0 1 1 7 0V10M7 10h10A2 2 0 0 1 19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                        />
+                      </svg>
+                    </span>
+                    <input
+                      id="auth-password"
+                      class="field__input field__input--auth"
+                      type="password"
+                      placeholder="Enter password"
+                      autocomplete="current-password"
+                    />
+                    <button
+                      type="button"
+                      class="input-shell__action"
+                      data-toggle-password
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path
+                          d="M2.5 12S6 5.75 12 5.75 21.5 12 21.5 12 18 18.25 12 18.25 2.5 12 2.5 12Z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="1.8"
+                        />
+                        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                      </svg>
+                    </button>
+                  </span>
+                </label>
+              </div>
+
+              <div class="auth-meta">
+                <label class="remember-toggle">
+                  <input id="auth-remember" type="checkbox" checked />
+                  <span class="remember-toggle__box" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" focusable="false" aria-hidden="true">
+                      <path
+                        d="m3.25 8.3 3.1 3.1 6.4-6.8"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                      />
+                    </svg>
+                  </span>
+                  <span class="remember-toggle__label">Remember me</span>
+                </label>
+
+                <button type="button" class="text-link-button" data-login-help="Forgot password">
+                  Forgot password?
+                </button>
+              </div>
+
+              <div class="button-stack button-stack--auth">
+                <button
+                  type="button"
+                  class="button button--primary button--auth-primary component-button component-button--primary"
+                  data-auth-entry
+                >
+                  <span class="button__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path
+                        d="M13 6.5 18.5 12 13 17.5M5 12h13"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.9"
+                      />
+                    </svg>
+                  </span>
+                  <span>Log In</span>
+                </button>
+              </div>
+
+              <div class="auth-divider" aria-hidden="true">
+                <span>OR</span>
+              </div>
+
+              <div class="button-stack button-stack--auth-options">
+                <button
+                  type="button"
+                  class="button button--secondary button--auth-option component-button component-button--secondary"
+                  data-auth-entry
+                >
+                  <span class="button__icon button__icon--soft" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path
+                        d="M12 11.25a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Zm-6.75 7a6.75 6.75 0 0 1 13.5 0"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                  </span>
+                  <span>Create an Account</span>
+                </button>
+              </div>
+
+              <p class="auth-note component-privacy-note">
+                <span class="auth-note__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path
+                      d="M12 3.75 18.25 6v4.78c0 4.23-2.68 7.93-6.25 9.47-3.57-1.54-6.25-5.24-6.25-9.47V6L12 3.75Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                    />
+                    <path
+                      d="m9.2 12.25 1.85 1.85 3.75-4.05"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                    />
+                  </svg>
+                </span>
+                <span>Your privacy and security are our priority.</span>
+              </p>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen screen--gradient" data-screen="intent" aria-hidden="true">
+          <header class="screen__topbar">
+            <button type="button" class="back-button" data-back>
+              <span aria-hidden="true">&larr;</span>
+              Back
+            </button>
+            <span class="step-pill">Step 1 of 6</span>
+          </header>
+
+          <div class="screen__content">
+            <div class="heading-block">
+              <p class="eyebrow">Personalize your space</p>
+              <h1 class="screen-title">What brings you here today?</h1>
+              <p class="body-copy">
+                Choose the path that best matches where you are right now.
+              </p>
+            </div>
+
+            <div class="choice-stack">
+              <button
+                type="button"
+                class="choice-card choice-card--no-badge"
+                data-state-key="selectedPath"
+                data-value="Planning for a baby"
+                data-community="62"
+                aria-pressed="false"
+              >
+                <span class="choice-card__copy">
+                  <span class="choice-card__title">Planning for a baby</span>
+                  <span class="choice-card__description">
+                    Support, learning, and connection for your journey.
+                  </span>
+                </span>
+                <span class="choice-card__indicator" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="choice-card choice-card--no-badge"
+                data-state-key="selectedPath"
+                data-value="Not planning for a baby"
+                data-community="38"
+                aria-pressed="false"
+              >
+                <span class="choice-card__copy">
+                  <span class="choice-card__title">Not planning for a baby</span>
+                  <span class="choice-card__description">
+                    Guidance, wellness, and community on your terms.
+                  </span>
+                </span>
+                <span class="choice-card__indicator" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <footer class="screen__footer">
+            <button
+              id="intent-continue"
+              type="button"
+              class="button button--primary"
+              data-next-screen="path-detail"
+              disabled
+            >
+              Continue
+            </button>
+          </footer>
+        </section>
+
+        <section class="screen" data-screen="path-detail" aria-hidden="true">
+          <header class="screen__topbar">
+            <button type="button" class="back-button" data-back>
+              <span aria-hidden="true">&larr;</span>
+              Back
+            </button>
+            <span class="step-pill">Step 2 of 6</span>
+          </header>
+
+          <div class="screen__content">
+            <div class="heading-block">
+              <p class="eyebrow">A little more context</p>
+              <h1 id="path-detail-question" class="screen-title"></h1>
+              <p id="path-detail-message" class="body-copy body-copy--emphasis"></p>
+            </div>
+
+            <div id="path-detail-options" class="choice-stack"></div>
+          </div>
+
+          <footer class="screen__footer">
+            <button
+              id="path-detail-continue"
+              type="button"
+              class="button button--primary"
+              data-next-screen="sexual-history"
+              disabled
+            >
+              Continue
+            </button>
+          </footer>
+        </section>
+
+        <section class="screen" data-screen="sexual-history" aria-hidden="true">
+          <header class="screen__topbar">
+            <button type="button" class="back-button" data-back>
+              <span aria-hidden="true">&larr;</span>
+              Back
+            </button>
+            <span class="step-pill">Step 3 of 6</span>
+          </header>
+
+          <div class="screen__content">
+            <div class="heading-block">
+              <p class="eyebrow">Your current situation</p>
+              <h1 class="screen-title">Tell us a little about your current situation</h1>
+              <p class="body-copy">This helps us shape your experience.</p>
+            </div>
+
+            <div class="choice-stack">
+              <button
+                type="button"
+                class="choice-card choice-card--compact choice-card--no-badge"
+                data-state-key="sexualHistory"
+                data-value="Never sexually active"
+                aria-pressed="false"
+              >
+                <span class="choice-card__copy">
+                  <span class="choice-card__title">Never sexually active</span>
+                  <span class="choice-card__description">
+                    A private, calm place to begin.
+                  </span>
+                </span>
+                <span class="choice-card__indicator" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="choice-card choice-card--compact choice-card--no-badge"
+                data-state-key="sexualHistory"
+                data-value="Currently not sexually active"
+                aria-pressed="false"
+              >
+                <span class="choice-card__copy">
+                  <span class="choice-card__title">Currently not sexually active</span>
+                  <span class="choice-card__description">
+                    Guidance that respects your present pace.
+                  </span>
+                </span>
+                <span class="choice-card__indicator" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="choice-card choice-card--compact choice-card--no-badge"
+                data-state-key="sexualHistory"
+                data-value="Currently sexually active"
+                aria-pressed="false"
+              >
+                <span class="choice-card__copy">
+                  <span class="choice-card__title">Currently sexually active</span>
+                  <span class="choice-card__description">
+                    Support centered on the life you are living now.
+                  </span>
+                </span>
+                <span class="choice-card__indicator" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <footer class="screen__footer">
+            <button
+              id="sexual-history-continue"
+              type="button"
+              class="button button--primary"
+              data-next-screen="category"
+              disabled
+            >
+              Continue
+            </button>
+          </footer>
+        </section>
+
+        <section class="screen" data-screen="category" aria-hidden="true">
+          <header class="screen__topbar">
+            <button type="button" class="back-button" data-back>
+              <span aria-hidden="true">&larr;</span>
+              Back
+            </button>
+            <span class="step-pill">Step 4 of 6</span>
+          </header>
+
+          <div class="screen__content">
+            <div class="heading-block">
+              <p class="eyebrow">Your category</p>
+              <h1 class="screen-title">Select a category</h1>
+              <p class="body-copy">You can refine this later.</p>
+            </div>
+
+            <div class="chip-grid" role="list">
+              <button type="button" class="chip-choice" data-state-key="categoryChoice" data-value="Pill" aria-pressed="false">
+                Pill
+              </button>
+              <button type="button" class="chip-choice" data-state-key="categoryChoice" data-value="Injection" aria-pressed="false">
+                Injection
+              </button>
+              <button type="button" class="chip-choice" data-state-key="categoryChoice" data-value="Implant" aria-pressed="false">
+                Implant
+              </button>
+              <button type="button" class="chip-choice" data-state-key="categoryChoice" data-value="IUD" aria-pressed="false">
+                IUD
+              </button>
+              <button type="button" class="chip-choice" data-state-key="categoryChoice" data-value="Natural tracking" aria-pressed="false">
+                Natural tracking
+              </button>
+              <button type="button" class="chip-choice" data-state-key="categoryChoice" data-value="Other" aria-pressed="false">
+                Other
+              </button>
+            </div>
+          </div>
+
+          <footer class="screen__footer">
+            <button
+              id="category-continue"
+              type="button"
+              class="button button--primary"
+              data-next-screen="looking-for"
+              disabled
+            >
+              Continue
+            </button>
+          </footer>
+        </section>
+
+        <section class="screen" data-screen="looking-for" aria-hidden="true">
+          <header class="screen__topbar">
+            <button type="button" class="back-button" data-back>
+              <span aria-hidden="true">&larr;</span>
+              Back
+            </button>
+            <span class="step-pill">Step 5 of 6</span>
+          </header>
+
+          <div class="screen__content">
+            <div class="heading-block">
+              <p class="eyebrow">Shape your experience</p>
+              <h1 class="screen-title">What would you like help with?</h1>
+            </div>
+
+            <div id="looking-for-options" class="choice-stack"></div>
+          </div>
+
+          <footer class="screen__footer">
+            <button
+              id="looking-for-continue"
+              type="button"
+              class="button button--primary"
+              data-next-screen="avatar"
+              disabled
+            >
+              Continue
+            </button>
+          </footer>
+        </section>
+
+        <section class="screen" data-screen="avatar" aria-hidden="true">
+          <header class="screen__topbar">
+            <button type="button" class="back-button" data-back>
+              <span aria-hidden="true">&larr;</span>
+              Back
+            </button>
+            <span class="step-pill">Step 6 of 6</span>
+          </header>
+
+          <div class="screen__content">
+            <div class="heading-block">
+              <p class="eyebrow">Make it yours</p>
+              <h1 class="screen-title">Pick your avatar</h1>
+              <p class="body-copy">Choose one that feels like you.</p>
+            </div>
+
+            <div id="avatar-grid" class="avatar-grid"></div>
+          </div>
+
+          <footer class="screen__footer">
+            <button
+              id="avatar-continue"
+              type="button"
+              class="button button--primary"
+              data-next-screen="home"
+              disabled
+            >
+              Enter Tryn
+            </button>
+          </footer>
+        </section>
+
+        <section class="screen screen--home" data-screen="home" aria-hidden="true">
+          <div class="screen__content screen__content--home">
+            <section class="home-hero">
+              <div class="home-hero__copy">
+                <p class="eyebrow">Tryn</p>
+                <h1 class="screen-title screen-title--home">
+                  Welcome, <span id="home-user-name">Amahle</span>
+                </h1>
+                <p class="body-copy">
+                  Here&rsquo;s your space for the journey ahead.
+                </p>
+              </div>
+              <div id="home-avatar-preview" class="home-avatar" aria-label="Selected avatar"></div>
+            </section>
+
+            <section class="surface-card surface-card--summary">
+              <div class="summary-copy">
+                <p class="summary-label">Current path</p>
+                <h2 id="home-path-label" class="summary-title">Your journey</h2>
+                <p id="home-path-note" class="body-copy body-copy--small"></p>
+              </div>
+              <div id="home-community-badge" class="summary-badge">Tailored</div>
+            </section>
+
+            <section class="content-section">
+              <div class="section-heading">
+                <h2 class="section-title">Explore your space</h2>
+                <p class="body-copy body-copy--small">Select a place to begin.</p>
+              </div>
+
+              <div class="action-grid">
+                <button type="button" class="action-card" data-open-screen="community">
+                  <span class="action-card__media">
+                    <img class="action-card__image" src="images/community.jpg" alt="" />
+                  </span>
+                  <span class="action-card__title">Community</span>
+                  <span class="action-card__description">Supportive circles and conversation.</span>
+                </button>
+                <button type="button" class="action-card" data-open-screen="learn">
+                  <span class="action-card__media">
+                    <img class="action-card__image" src="images/learn.jpg" alt="" />
+                  </span>
+                  <span class="action-card__title">Learn</span>
+                  <span class="action-card__description">Curated guidance for your next step.</span>
+                </button>
+                <button type="button" class="action-card" data-open-screen="matches">
+                  <span class="action-card__media">
+                    <img class="action-card__image" src="images/matches.jpg" alt="" />
+                  </span>
+                  <span class="action-card__title">Matches</span>
+                  <span class="action-card__description">Discover aligned people and stories.</span>
+                </button>
+                <button type="button" class="action-card" data-open-screen="doctors">
+                  <span class="action-card__media">
+                    <img class="action-card__image" src="images/doctors.jpg" alt="" />
+                  </span>
+                  <span class="action-card__title">Doctors</span>
+                  <span class="action-card__description">Trusted care, beautifully organized.</span>
+                </button>
+                <button type="button" class="action-card" data-open-screen="journal">
+                  <span class="action-card__media">
+                    <img class="action-card__image" src="images/journal.jpg" alt="" />
+                  </span>
+                  <span class="action-card__title">Journal</span>
+                  <span class="action-card__description">A private space for reflection.</span>
+                </button>
+                <button type="button" class="action-card" data-open-screen="resources">
+                  <span class="action-card__media">
+                    <img class="action-card__image" src="images/resources.jpg" alt="" />
+                  </span>
+                  <span class="action-card__title">Resources</span>
+                  <span class="action-card__description">Useful reads, saved in one place.</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Primary">
+            <button type="button" class="nav-item" data-panel="Profile">
+              <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path d="M12 11.25a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z" />
+                  <path d="M5.75 19a6.25 6.25 0 0 1 12.5 0" />
+                </svg>
+              </span>
+              <span class="nav-item__label">Profile</span>
+            </button>
+            <button type="button" class="nav-item" data-panel="Connections">
+              <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path d="M9 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+                  <path d="M15.5 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+                  <path d="M4.75 18a4.25 4.25 0 0 1 8.5 0" />
+                  <path d="M13.25 18a3.25 3.25 0 0 1 6 0" />
+                </svg>
+              </span>
+              <span class="nav-item__label">Connections</span>
+            </button>
+            <button type="button" class="nav-item" data-panel="Chat">
+              <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path d="M6.25 16.75h4.5l3.25 2.5v-2.5h3A2.75 2.75 0 0 0 19.75 14V7.75A2.75 2.75 0 0 0 17 5H6.25A2.75 2.75 0 0 0 3.5 7.75V14a2.75 2.75 0 0 0 2.75 2.75Z" />
+                </svg>
+              </span>
+              <span class="nav-item__label">Chat</span>
+            </button>
+            <button type="button" class="nav-item" data-panel="Settings">
+              <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path d="M12 9.25a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5Z" />
+                  <path d="M19.25 13.1v-2.2l-1.72-.39a5.98 5.98 0 0 0-.5-1.2l.95-1.48-1.56-1.56-1.48.95c-.39-.2-.79-.37-1.2-.5l-.39-1.72h-2.2l-.39 1.72c-.41.13-.81.3-1.2.5l-1.48-.95-1.56 1.56.95 1.48c-.2.39-.37.79-.5 1.2l-1.72.39v2.2l1.72.39c.13.41.3.81.5 1.2l-.95 1.48 1.56 1.56 1.48-.95c.39.2.79.37 1.2.5l.39 1.72h2.2l.39-1.72c.41-.13.81-.3 1.2-.5l1.48.95 1.56-1.56-.95-1.48c.2-.39.37-.79.5-1.2l1.72-.39Z" />
+                </svg>
+              </span>
+              <span class="nav-item__label">Settings</span>
+            </button>
+            <button type="button" class="nav-item nav-item--logout" data-logout>
+              <span class="nav-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path d="M9.25 5.75H6.5A1.75 1.75 0 0 0 4.75 7.5v9A1.75 1.75 0 0 0 6.5 18.25h2.75" />
+                  <path d="M13 8.25 16.75 12 13 15.75" />
+                  <path d="M8.5 12h8.25" />
+                </svg>
+              </span>
+              <span class="nav-item__label">Logout</span>
+            </button>
+          </nav>
+        </section>
+
+        <section class="screen screen--feature" data-screen="community" aria-hidden="true">
+          <header class="feature-header">
+            <div class="feature-header__row">
+              <button type="button" class="back-button" data-back>
+                <span aria-hidden="true">&larr;</span>
+                Back
+              </button>
+              <div class="feature-header__actions">
+                <button
+                  type="button"
+                  class="icon-button"
+                  data-modal-title="Search community"
+                  data-modal-message="Search is included as a prototype touchpoint on this page."
+                  aria-label="Search community"
+                >
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <circle cx="11" cy="11" r="5.5"></circle>
+                    <path d="m16 16 4 4"></path>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-button"
+                  data-modal-title="Notifications"
+                  data-modal-message="Notifications are shown as a preview in this clickable prototype."
+                  aria-label="Open notifications"
+                >
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M6.75 16.5h10.5L16 14.75v-3.5a4 4 0 1 0-8 0v3.5L6.75 16.5Z"></path>
+                    <path d="M10.25 18.25a1.75 1.75 0 0 0 3.5 0"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="feature-header__copy">
+              <p class="eyebrow">Safe conversations</p>
+              <h1 class="screen-title">Community</h1>
+              <p class="body-copy body-copy--small">
+                Ask, share, and find women walking a similar path.
+              </p>
+            </div>
+          </header>
+
+          <div class="screen__content screen__content--feature">
+            <section class="story-strip" aria-label="Community stories">
+              <button type="button" class="story-pill" data-modal-title="Trying now" data-modal-message="Story details are represented as preview interactions in this prototype.">
+                <span class="story-avatar" style="--orb-from: #f2d4c3; --orb-to: #b47b68;" aria-hidden="true"></span>
+                <span class="story-pill__label">Trying now</span>
+              </button>
+              <button type="button" class="story-pill" data-modal-title="Cycle check-in" data-modal-message="Story details are represented as preview interactions in this prototype.">
+                <span class="story-avatar" style="--orb-from: #e8d6d0; --orb-to: #9a6a63;" aria-hidden="true"></span>
+                <span class="story-pill__label">Cycle check-in</span>
+              </button>
+              <button type="button" class="story-pill" data-modal-title="Quiet wins" data-modal-message="Story details are represented as preview interactions in this prototype.">
+                <span class="story-avatar" style="--orb-from: #ecd7ca; --orb-to: #8d6a59;" aria-hidden="true"></span>
+                <span class="story-pill__label">Quiet wins</span>
+              </button>
+              <button type="button" class="story-pill" data-modal-title="Doctor notes" data-modal-message="Story details are represented as preview interactions in this prototype.">
+                <span class="story-avatar" style="--orb-from: #e3d7e5; --orb-to: #9e7198;" aria-hidden="true"></span>
+                <span class="story-pill__label">Doctor notes</span>
+              </button>
+              <button type="button" class="story-pill" data-modal-title="Anonymous" data-modal-message="Story details are represented as preview interactions in this prototype.">
+                <span class="story-avatar story-avatar--anonymous" style="--orb-from: #f0dfd8; --orb-to: #997e67;" aria-hidden="true"></span>
+                <span class="story-pill__label">Anonymous</span>
+              </button>
+            </section>
+
+            <section class="mini-section">
+              <div class="section-heading section-heading--inline">
+                <h2 class="section-title section-title--small">Trending discussions</h2>
+                <button
+                  type="button"
+                  class="section-link"
+                  data-modal-title="Trending discussions"
+                  data-modal-message="A fuller discussion index can be added once this prototype expands."
+                >
+                  See all
+                </button>
+              </div>
+              <div class="pill-scroll" aria-label="Trending discussions">
+                <button type="button" class="soft-pill" data-modal-title="Managing the two-week wait" data-modal-message="This discussion preview is included to show the community feed experience.">
+                  Managing the two-week wait
+                </button>
+                <button type="button" class="soft-pill" data-modal-title="Choosing child-free community" data-modal-message="This discussion preview is included to show the community feed experience.">
+                  Choosing child-free community
+                </button>
+                <button type="button" class="soft-pill" data-modal-title="Starting with fertility basics" data-modal-message="This discussion preview is included to show the community feed experience.">
+                  Starting with fertility basics
+                </button>
+              </div>
+            </section>
+
+            <section class="feed-stack" aria-label="Community feed">
+              <article class="surface-card feed-card">
+                <header class="feed-card__head">
+                  <span class="feed-card__avatar" style="--orb-from: #f2d7c5; --orb-to: #ae7d67;" aria-hidden="true"></span>
+                  <div class="feed-card__meta">
+                    <h2 class="feed-card__name">Ayanda M.</h2>
+                    <p class="feed-card__timestamp">12 min ago &bull; Planning Circle</p>
+                  </div>
+                  <button
+                    type="button"
+                    class="icon-button icon-button--small"
+                    data-modal-title="Save post"
+                    data-modal-message="Saved posts are represented as a lightweight preview here."
+                    aria-label="Save post"
+                  >
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path d="M7.5 4.75h9A1.75 1.75 0 0 1 18.25 6.5v12.75L12 15.5l-6.25 3.75V6.5A1.75 1.75 0 0 1 7.5 4.75Z"></path>
+                    </svg>
+                  </button>
+                </header>
+                <p class="body-copy">
+                  Today felt lighter. I finally asked my doctor the questions I had been avoiding,
+                  and I left feeling calm instead of overwhelmed. If anyone else is going in this
+                  week, write the questions down first. It really helped.
+                </p>
+                <div class="feed-card__image-wrap">
+                  <img class="feed-card__image" src="images/community.jpg" alt="" />
+                </div>
+                <div class="feed-card__actions" aria-label="Post actions">
+                  <button type="button" class="feed-action" data-modal-title="Liked" data-modal-message="Likes are presented as a prototype interaction on this screen.">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path d="m12 20-1.2-1.08C6.2 14.74 3.25 12.07 3.25 8.75a4.5 4.5 0 0 1 8.1-2.73L12 6.9l.65-.88a4.5 4.5 0 0 1 8.1 2.73c0 3.32-2.95 5.99-7.55 10.17L12 20Z"></path>
+                    </svg>
+                    <span>Like</span>
+                  </button>
+                  <button type="button" class="feed-action" data-modal-title="Comments" data-modal-message="Comment threads can be added in a deeper prototype round.">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path d="M6.25 16.75h4.5l3.25 2.5v-2.5h3A2.75 2.75 0 0 0 19.75 14V7.75A2.75 2.75 0 0 0 17 5H6.25A2.75 2.75 0 0 0 3.5 7.75V14a2.75 2.75 0 0 0 2.75 2.75Z"></path>
+                    </svg>
+                    <span>Comment</span>
+                  </button>
+                  <button type="button" class="feed-action" data-modal-title="Saved to your space" data-modal-message="Saved content is represented as a lightweight preview here.">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path d="M7.5 4.75h9A1.75 1.75 0 0 1 18.25 6.5v12.75L12 15.5l-6.25 3.75V6.5A1.75 1.75 0 0 1 7.5 4.75Z"></path>
+                    </svg>
+                    <span>Save</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="surface-card feed-card feed-card--anonymous">
+                <header class="feed-card__head">
+                  <span class="feed-card__avatar feed-card__avatar--anonymous" style="--orb-from: #f0ddd4; --orb-to: #8b7059;" aria-hidden="true"></span>
+                  <div class="feed-card__meta">
+                    <h2 class="feed-card__name">Anonymous support post</h2>
+                    <p class="feed-card__timestamp">42 min ago &bull; Safe space</p>
+                  </div>
+                  <span class="meta-badge">Anonymous</span>
+                </header>
+                <p class="body-copy">
+                  I&rsquo;m navigating a complicated season and mostly needed to say out loud that I
+                  feel torn. Reading through everyone&rsquo;s thoughtful replies here makes this space
+                  feel much less lonely.
+                </p>
+                <div class="feed-card__actions" aria-label="Post actions">
+                  <button type="button" class="feed-action" data-modal-title="Support sent" data-modal-message="Support reactions are presented as prototype interactions here.">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path d="m12 20-1.2-1.08C6.2 14.74 3.25 12.07 3.25 8.75a4.5 4.5 0 0 1 8.1-2.73L12 6.9l.65-.88a4.5 4.5 0 0 1 8.1 2.73c0 3.32-2.95 5.99-7.55 10.17L12 20Z"></path>
+                    </svg>
+                    <span>Support</span>
+                  </button>
+                  <button type="button" class="feed-action" data-modal-title="Reply privately" data-modal-message="Private replies can be expanded in the next prototype phase.">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path d="M6.25 16.75h4.5l3.25 2.5v-2.5h3A2.75 2.75 0 0 0 19.75 14V7.75A2.75 2.75 0 0 0 17 5H6.25A2.75 2.75 0 0 0 3.5 7.75V14a2.75 2.75 0 0 0 2.75 2.75Z"></path>
+                    </svg>
+                    <span>Reply</span>
+                  </button>
+                  <button type="button" class="feed-action" data-modal-title="Save post" data-modal-message="Saved content is represented as a lightweight preview here.">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <path d="M7.5 4.75h9A1.75 1.75 0 0 1 18.25 6.5v12.75L12 15.5l-6.25 3.75V6.5A1.75 1.75 0 0 1 7.5 4.75Z"></path>
+                    </svg>
+                    <span>Save</span>
+                  </button>
+                </div>
+              </article>
+            </section>
+
+            <section class="mini-section">
+              <div class="section-heading section-heading--inline">
+                <h2 class="section-title section-title--small">Recommended groups</h2>
+                <button
+                  type="button"
+                  class="section-link"
+                  data-modal-title="Recommended groups"
+                  data-modal-message="Group discovery can be expanded with filters and matching in a later round."
+                >
+                  Browse
+                </button>
+              </div>
+              <div class="group-scroll" aria-label="Recommended groups">
+                <article class="surface-card group-card">
+                  <span class="group-card__avatar" style="--orb-from: #f0d5c0; --orb-to: #a87560;" aria-hidden="true"></span>
+                  <div class="group-card__copy">
+                    <h3 class="group-card__title">Gentle beginnings</h3>
+                    <p class="group-card__meta">1.2k members &bull; Daily check-ins</p>
+                  </div>
+                  <button type="button" class="section-link" data-modal-title="Join Gentle beginnings" data-modal-message="Joining groups is represented as a prototype interaction here.">
+                    Join
+                  </button>
+                </article>
+                <article class="surface-card group-card">
+                  <span class="group-card__avatar" style="--orb-from: #edd8df; --orb-to: #936381;" aria-hidden="true"></span>
+                  <div class="group-card__copy">
+                    <h3 class="group-card__title">Child-free by choice</h3>
+                    <p class="group-card__meta">860 members &bull; Thoughtful discussions</p>
+                  </div>
+                  <button type="button" class="section-link" data-modal-title="Join Child-free by choice" data-modal-message="Joining groups is represented as a prototype interaction here.">
+                    Join
+                  </button>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <button
+            type="button"
+            class="fab"
+            data-modal-title="Create post"
+            data-modal-message="Post creation can be expanded into a composer in the next prototype round."
+          >
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="M12 5.25v13.5"></path>
+              <path d="M5.25 12h13.5"></path>
+            </svg>
+            <span>Create Post</span>
+          </button>
+        </section>
+
+        <section class="screen screen--feature" data-screen="learn" aria-hidden="true">
+          <header class="feature-header">
+            <div class="feature-header__row">
+              <button type="button" class="back-button" data-back>
+                <span aria-hidden="true">&larr;</span>
+                Back
+              </button>
+            </div>
+
+            <div class="feature-header__copy">
+              <p class="eyebrow">Editorial guidance</p>
+              <h1 class="screen-title">Learn</h1>
+              <button
+                type="button"
+                class="search-shell"
+                data-modal-title="Search articles"
+                data-modal-message="Search is represented as a curated touchpoint on this page."
+              >
+                <span class="search-shell__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <circle cx="11" cy="11" r="5.5"></circle>
+                    <path d="m16 16 4 4"></path>
+                  </svg>
+                </span>
+                <span class="search-shell__text">Search wellness, health, and life topics</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="screen__content screen__content--feature">
+            <article class="surface-card hero-article">
+              <div class="hero-article__media">
+                <img class="hero-article__image" src="images/learn.jpg" alt="" />
+              </div>
+              <div class="hero-article__body">
+                <span class="meta-badge">Featured article</span>
+                <p class="meta-kicker">Wellness &bull; 7 min read</p>
+                <h2 class="section-title section-title--medium">
+                  Building a gentler routine around major life decisions
+                </h2>
+                <p class="body-copy body-copy--small">
+                  A curated read on slowing down, noticing your needs, and making room for
+                  grounded choices.
+                </p>
+              </div>
+            </article>
+
+            <section class="mini-section">
+              <div class="section-heading section-heading--inline">
+                <h2 class="section-title section-title--small">Categories</h2>
+                <button
+                  type="button"
+                  class="section-link"
+                  data-modal-title="Explore categories"
+                  data-modal-message="Deeper category browsing can be added in the next prototype round."
+                >
+                  Explore
+                </button>
+              </div>
+              <div class="category-strip" aria-label="Article categories">
+                <button type="button" class="soft-pill soft-pill--active" data-modal-title="Wellness" data-modal-message="Category pages can be expanded in a deeper content prototype.">Wellness</button>
+                <button type="button" class="soft-pill" data-modal-title="Mental Health" data-modal-message="Category pages can be expanded in a deeper content prototype.">Mental Health</button>
+                <button type="button" class="soft-pill" data-modal-title="Career" data-modal-message="Category pages can be expanded in a deeper content prototype.">Career</button>
+                <button type="button" class="soft-pill" data-modal-title="Relationships" data-modal-message="Category pages can be expanded in a deeper content prototype.">Relationships</button>
+                <button type="button" class="soft-pill" data-modal-title="Finance" data-modal-message="Category pages can be expanded in a deeper content prototype.">Finance</button>
+                <button type="button" class="soft-pill" data-modal-title="Fitness" data-modal-message="Category pages can be expanded in a deeper content prototype.">Fitness</button>
+                <button type="button" class="soft-pill" data-modal-title="Motherhood" data-modal-message="Category pages can be expanded in a deeper content prototype.">Motherhood</button>
+              </div>
+            </section>
+
+            <section class="article-list" aria-label="Articles">
+              <article class="surface-card article-card">
+                <img class="article-card__image" src="images/mother_baby_login.jpg" alt="" />
+                <div class="article-card__copy">
+                  <p class="meta-kicker">Motherhood &bull; 5 min read</p>
+                  <h2 class="article-card__title">How to prepare for appointments without spiraling</h2>
+                  <p class="article-card__description">A grounded checklist for feeling informed and calm.</p>
+                </div>
+                <button type="button" class="bookmark-button" data-modal-title="Saved article" data-modal-message="Bookmarks are represented as a preview interaction in this prototype." aria-label="Save article">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M7.5 4.75h9A1.75 1.75 0 0 1 18.25 6.5v12.75L12 15.5l-6.25 3.75V6.5A1.75 1.75 0 0 1 7.5 4.75Z"></path>
+                  </svg>
+                </button>
+              </article>
+
+              <article class="surface-card article-card">
+                <img class="article-card__image" src="images/journal.jpg" alt="" />
+                <div class="article-card__copy">
+                  <p class="meta-kicker">Mental Health &bull; 6 min read</p>
+                  <h2 class="article-card__title">Reflecting without pressure when emotions feel mixed</h2>
+                  <p class="article-card__description">A calm framework for noticing what you actually feel.</p>
+                </div>
+                <button type="button" class="bookmark-button" data-modal-title="Saved article" data-modal-message="Bookmarks are represented as a preview interaction in this prototype." aria-label="Save article">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M7.5 4.75h9A1.75 1.75 0 0 1 18.25 6.5v12.75L12 15.5l-6.25 3.75V6.5A1.75 1.75 0 0 1 7.5 4.75Z"></path>
+                  </svg>
+                </button>
+              </article>
+
+              <article class="surface-card article-card">
+                <img class="article-card__image" src="images/community.jpg" alt="" />
+                <div class="article-card__copy">
+                  <p class="meta-kicker">Relationships &bull; 4 min read</p>
+                  <h2 class="article-card__title">Talking about your boundaries in a kinder way</h2>
+                  <p class="article-card__description">Practical phrasing for conversations that carry weight.</p>
+                </div>
+                <button type="button" class="bookmark-button" data-modal-title="Saved article" data-modal-message="Bookmarks are represented as a preview interaction in this prototype." aria-label="Save article">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M7.5 4.75h9A1.75 1.75 0 0 1 18.25 6.5v12.75L12 15.5l-6.25 3.75V6.5A1.75 1.75 0 0 1 7.5 4.75Z"></path>
+                  </svg>
+                </button>
+              </article>
+            </section>
+
+            <section class="mini-section">
+              <div class="section-heading section-heading--inline">
+                <h2 class="section-title section-title--small">Continue Reading</h2>
+              </div>
+              <div class="reading-grid">
+                <article class="surface-card reading-card">
+                  <p class="meta-kicker">Career &bull; 3 min left</p>
+                  <h3 class="reading-card__title">Creating space for work while your plans are shifting</h3>
+                  <div class="progress-track"><span class="progress-track__fill" style="width: 63%;"></span></div>
+                </article>
+                <article class="surface-card reading-card">
+                  <p class="meta-kicker">Finance &bull; 2 min left</p>
+                  <h3 class="reading-card__title">Budgeting for the future without locking yourself in</h3>
+                  <div class="progress-track"><span class="progress-track__fill" style="width: 41%;"></span></div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen screen--feature" data-screen="matches" aria-hidden="true">
+          <header class="feature-header">
+            <div class="feature-header__row">
+              <button type="button" class="back-button" data-back>
+                <span aria-hidden="true">&larr;</span>
+                Back
+              </button>
+              <button
+                type="button"
+                class="icon-button"
+                data-modal-title="Refine matches"
+                data-modal-message="Filters, intent settings, and compatibility tuning can be added in the next prototype round."
+                aria-label="Refine matches"
+              >
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path d="M5.5 7.25h13"></path>
+                  <path d="M8.5 12h7"></path>
+                  <path d="M10.5 16.75h3"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="feature-header__copy">
+              <p class="eyebrow">Intentional connections</p>
+              <h1 class="screen-title">Matches</h1>
+              <p class="body-copy body-copy--small">
+                Thoughtful people, warmer discovery, and less noise.
+              </p>
+            </div>
+          </header>
+
+          <div class="screen__content screen__content--feature">
+            <article class="match-hero">
+              <img class="match-hero__image" src="images/matches.jpg" alt="" />
+              <div class="match-hero__overlay">
+                <span class="meta-badge meta-badge--solid">94% aligned</span>
+                <h2 class="match-hero__name">Lea, 29</h2>
+                <p class="body-copy body-copy--small body-copy--light">
+                  Mentor, runner, and calm conversationalist looking for friendship, support, and
+                  emotionally mature connection.
+                </p>
+                <div class="tag-row">
+                  <span class="tag-chip">Friendship</span>
+                  <span class="tag-chip">Mentorship</span>
+                  <span class="tag-chip">Wellness</span>
+                </div>
+                <p class="meta-kicker meta-kicker--light">Rosebank &bull; 2.4 km away</p>
+              </div>
+            </article>
+
+            <div class="match-actions" aria-label="Match actions">
+              <button type="button" class="match-action" data-modal-title="Pass" data-modal-message="Swipe actions are represented as preview interactions in this prototype.">
+                <span class="match-action__icon match-action__icon--soft" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="m7 7 10 10"></path>
+                    <path d="M17 7 7 17"></path>
+                  </svg>
+                </span>
+                <span class="match-action__label">Pass</span>
+              </button>
+              <button type="button" class="match-action match-action--primary" data-modal-title="Liked" data-modal-message="Swipe actions are represented as preview interactions in this prototype.">
+                <span class="match-action__icon match-action__icon--primary" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="m12 20-1.2-1.08C6.2 14.74 3.25 12.07 3.25 8.75a4.5 4.5 0 0 1 8.1-2.73L12 6.9l.65-.88a4.5 4.5 0 0 1 8.1 2.73c0 3.32-2.95 5.99-7.55 10.17L12 20Z"></path>
+                  </svg>
+                </span>
+                <span class="match-action__label">Like</span>
+              </button>
+              <button type="button" class="match-action" data-modal-title="Saved profile" data-modal-message="Saving a profile is represented as a prototype interaction here.">
+                <span class="match-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M7.5 4.75h9A1.75 1.75 0 0 1 18.25 6.5v12.75L12 15.5l-6.25 3.75V6.5A1.75 1.75 0 0 1 7.5 4.75Z"></path>
+                  </svg>
+                </span>
+                <span class="match-action__label">Save</span>
+              </button>
+            </div>
+
+            <article class="surface-card compatibility-card">
+              <div>
+                <p class="meta-kicker">Compatibility score</p>
+                <h2 class="section-title section-title--small">Emotionally aligned</h2>
+              </div>
+              <div class="compatibility-meter" aria-hidden="true">
+                <span class="compatibility-meter__fill" style="width: 94%;"></span>
+              </div>
+              <p class="body-copy body-copy--small">
+                Shared pacing, similar values around support, and a preference for thoughtful
+                conversation.
+              </p>
+            </article>
+
+            <section class="mini-section">
+              <div class="section-heading section-heading--inline">
+                <h2 class="section-title section-title--small">Your Matches</h2>
+              </div>
+              <div class="match-row" aria-label="Your matches">
+                <button type="button" class="surface-card match-mini" data-modal-title="Nandi" data-modal-message="Conversation details can be expanded in a later iteration.">
+                  <span class="match-mini__avatar" style="--orb-from: #f1d8ca; --orb-to: #b37f66;" aria-hidden="true"></span>
+                  <span class="match-mini__name">Nandi</span>
+                  <span class="match-mini__meta">Support + friendship</span>
+                </button>
+                <button type="button" class="surface-card match-mini" data-modal-title="Mia" data-modal-message="Conversation details can be expanded in a later iteration.">
+                  <span class="match-mini__avatar" style="--orb-from: #ebd8de; --orb-to: #9d6785;" aria-hidden="true"></span>
+                  <span class="match-mini__name">Mia</span>
+                  <span class="match-mini__meta">Mentorship</span>
+                </button>
+                <button type="button" class="surface-card match-mini" data-modal-title="Tari" data-modal-message="Conversation details can be expanded in a later iteration.">
+                  <span class="match-mini__avatar" style="--orb-from: #ead9ce; --orb-to: #8e6c5b;" aria-hidden="true"></span>
+                  <span class="match-mini__name">Tari</span>
+                  <span class="match-mini__meta">Wellness circle</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="mini-section">
+              <div class="section-heading section-heading--inline">
+                <h2 class="section-title section-title--small">Conversation previews</h2>
+              </div>
+              <div class="conversation-list">
+                <article class="surface-card conversation-card">
+                  <span class="conversation-card__avatar" style="--orb-from: #ecd8d2; --orb-to: #a16e68;" aria-hidden="true"></span>
+                  <div class="conversation-card__copy">
+                    <h3 class="conversation-card__name">Mila</h3>
+                    <p class="conversation-card__message">I loved how gently you phrased that. Want to compare doctor notes?</p>
+                  </div>
+                  <span class="meta-badge">New</span>
+                </article>
+                <article class="surface-card conversation-card">
+                  <span class="conversation-card__avatar" style="--orb-from: #f0ddd5; --orb-to: #8d6a58;" aria-hidden="true"></span>
+                  <div class="conversation-card__copy">
+                    <h3 class="conversation-card__name">Zoe</h3>
+                    <p class="conversation-card__message">You seem thoughtful and grounded. I&rsquo;d love to continue this conversation.</p>
+                  </div>
+                  <span class="conversation-card__time">2h</span>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen screen--feature" data-screen="doctors" aria-hidden="true">
+          <header class="feature-header">
+            <div class="feature-header__row">
+              <button type="button" class="back-button" data-back>
+                <span aria-hidden="true">&larr;</span>
+                Back
+              </button>
+            </div>
+
+            <div class="feature-header__copy">
+              <p class="eyebrow">Trusted care</p>
+              <h1 class="screen-title">Doctors</h1>
+              <div class="search-row">
+                <button
+                  type="button"
+                  class="search-shell search-shell--compact"
+                  data-modal-title="Search doctors"
+                  data-modal-message="Doctor search is shown as a prototype touchpoint on this page."
+                >
+                  <span class="search-shell__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                      <circle cx="11" cy="11" r="5.5"></circle>
+                      <path d="m16 16 4 4"></path>
+                    </svg>
+                  </span>
+                  <span class="search-shell__text">Search doctors or specialties</span>
+                </button>
+                <button
+                  type="button"
+                  class="icon-button"
+                  data-modal-title="Filter doctors"
+                  data-modal-message="Filters can be expanded with location, availability, and specialty in the next round."
+                  aria-label="Filter doctors"
+                >
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <path d="M5.5 7.25h13"></path>
+                    <path d="M8.5 12h7"></path>
+                    <path d="M10.5 16.75h3"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div class="screen__content screen__content--feature">
+            <div class="category-strip" aria-label="Doctor categories">
+              <button type="button" class="soft-pill soft-pill--active" data-modal-title="General Practitioner" data-modal-message="Category filters can be expanded in a later iteration.">General Practitioner</button>
+              <button type="button" class="soft-pill" data-modal-title="Gynecologist" data-modal-message="Category filters can be expanded in a later iteration.">Gynecologist</button>
+              <button type="button" class="soft-pill" data-modal-title="Therapist" data-modal-message="Category filters can be expanded in a later iteration.">Therapist</button>
+              <button type="button" class="soft-pill" data-modal-title="Dermatologist" data-modal-message="Category filters can be expanded in a later iteration.">Dermatologist</button>
+              <button type="button" class="soft-pill" data-modal-title="Nutritionist" data-modal-message="Category filters can be expanded in a later iteration.">Nutritionist</button>
+              <button type="button" class="soft-pill" data-modal-title="Pediatrician" data-modal-message="Category filters can be expanded in a later iteration.">Pediatrician</button>
+            </div>
+
+            <article class="surface-card doctor-feature">
+              <div class="doctor-feature__media">
+                <img class="doctor-feature__image" src="images/doctors.jpg" alt="" />
+              </div>
+              <div class="doctor-feature__body">
+                <span class="meta-badge">Featured doctor</span>
+                <h2 class="section-title section-title--medium">Dr. Lindiwe Dlamini</h2>
+                <p class="body-copy body-copy--small">Gynecologist &bull; Sandton Women&rsquo;s Health</p>
+                <div class="detail-row">
+                  <span>4.9 rating</span>
+                  <span>1.8 km away</span>
+                  <span>Available tomorrow</span>
+                </div>
+                <div class="button-row">
+                  <button type="button" class="button button--primary button--compact" data-modal-title="Book with Dr. Lindiwe Dlamini" data-modal-message="Appointment booking can be expanded into a dedicated flow in the next prototype round.">
+                    Book Appointment
+                  </button>
+                  <button type="button" class="button button--secondary button--compact" data-modal-title="Dr. Lindiwe Dlamini" data-modal-message="Profile preview: warm bedside manner, fertility guidance, annual wellness care, and thoughtful follow-up.">
+                    View Profile
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <section class="doctor-list" aria-label="Doctor directory">
+              <article class="surface-card doctor-card">
+                <img class="doctor-card__image" src="images/doctors.jpg" alt="" />
+                <div class="doctor-card__copy">
+                  <h2 class="doctor-card__name">Dr. Hannah Molefe</h2>
+                  <p class="doctor-card__specialty">General Practitioner</p>
+                  <div class="detail-row detail-row--wrap">
+                    <span>4.8 rating</span>
+                    <span>3.1 km</span>
+                    <span>Today</span>
+                  </div>
+                </div>
+                <button type="button" class="section-link" data-modal-title="Book with Dr. Hannah Molefe" data-modal-message="Appointment booking can be expanded into a dedicated flow in the next prototype round.">
+                  Book
+                </button>
+              </article>
+
+              <article class="surface-card doctor-card">
+                <img class="doctor-card__image" src="images/doctors.jpg" alt="" />
+                <div class="doctor-card__copy">
+                  <h2 class="doctor-card__name">Dr. Refilwe Naidoo</h2>
+                  <p class="doctor-card__specialty">Therapist</p>
+                  <div class="detail-row detail-row--wrap">
+                    <span>4.9 rating</span>
+                    <span>Virtual</span>
+                    <span>Thursday</span>
+                  </div>
+                </div>
+                <button type="button" class="section-link" data-modal-title="Dr. Refilwe Naidoo" data-modal-message="Profile preview: stress support, identity transitions, and emotionally safe sessions.">
+                  Preview
+                </button>
+              </article>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen screen--feature" data-screen="journal" aria-hidden="true">
+          <header class="feature-header">
+            <div class="feature-header__row">
+              <button type="button" class="back-button" data-back>
+                <span aria-hidden="true">&larr;</span>
+                Back
+              </button>
+            </div>
+
+            <div class="feature-header__copy">
+              <p class="eyebrow">Private reflection</p>
+              <h1 class="screen-title">Journal</h1>
+              <p class="body-copy body-copy--small">
+                A quieter corner for notes, patterns, and gentle check-ins.
+              </p>
+            </div>
+          </header>
+
+          <div class="screen__content screen__content--feature">
+            <section class="surface-card journal-intro">
+              <div class="section-heading">
+                <h2 class="section-title section-title--small">How are you feeling today?</h2>
+                <p class="body-copy body-copy--small">
+                  Pick the mood that feels closest, or simply notice what comes up.
+                </p>
+              </div>
+              <div class="mood-grid" aria-label="Mood selector">
+                <button type="button" class="journal-mood" data-modal-title="Calm" data-modal-message="Mood logging can be expanded into a private tracking flow in the next prototype round.">
+                  <span class="journal-mood__icon" style="--orb-from: #ead8cf; --orb-to: #9a745d;" aria-hidden="true"></span>
+                  <span class="journal-mood__label">Calm</span>
+                </button>
+                <button type="button" class="journal-mood" data-modal-title="Tender" data-modal-message="Mood logging can be expanded into a private tracking flow in the next prototype round.">
+                  <span class="journal-mood__icon" style="--orb-from: #f0d8dd; --orb-to: #a36988;" aria-hidden="true"></span>
+                  <span class="journal-mood__label">Tender</span>
+                </button>
+                <button type="button" class="journal-mood" data-modal-title="Focused" data-modal-message="Mood logging can be expanded into a private tracking flow in the next prototype round.">
+                  <span class="journal-mood__icon" style="--orb-from: #efe0d1; --orb-to: #b48261;" aria-hidden="true"></span>
+                  <span class="journal-mood__label">Focused</span>
+                </button>
+                <button type="button" class="journal-mood" data-modal-title="Heavy" data-modal-message="Mood logging can be expanded into a private tracking flow in the next prototype round.">
+                  <span class="journal-mood__icon" style="--orb-from: #dfd4e4; --orb-to: #89668c;" aria-hidden="true"></span>
+                  <span class="journal-mood__label">Heavy</span>
+                </button>
+              </div>
+            </section>
+
+            <article class="surface-card streak-card">
+              <div>
+                <p class="meta-kicker">Streak</p>
+                <h2 class="section-title section-title--small">14 reflective days</h2>
+              </div>
+              <div class="streak-week" aria-hidden="true">
+                <span class="streak-day is-active">M</span>
+                <span class="streak-day is-active">T</span>
+                <span class="streak-day is-active">W</span>
+                <span class="streak-day is-active">T</span>
+                <span class="streak-day is-active">F</span>
+                <span class="streak-day">S</span>
+                <span class="streak-day">S</span>
+              </div>
+            </article>
+
+            <section class="mini-section">
+              <div class="section-heading section-heading--inline">
+                <h2 class="section-title section-title--small">Recent entries</h2>
+              </div>
+              <div class="journal-entry-list">
+                <article class="surface-card journal-entry">
+                  <p class="meta-kicker">Today &bull; 8:15 AM</p>
+                  <h3 class="journal-entry__title">Trying to let uncertainty be quieter</h3>
+                  <p class="journal-entry__excerpt">
+                    I don&rsquo;t need every answer this week. What I need is one calm next step.
+                  </p>
+                </article>
+                <article class="surface-card journal-entry">
+                  <p class="meta-kicker">Yesterday &bull; 7:40 PM</p>
+                  <h3 class="journal-entry__title">A small win after a hard appointment</h3>
+                  <p class="journal-entry__excerpt">
+                    I spoke more honestly than I expected, and that felt like progress.
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <section class="mini-section">
+              <div class="section-heading section-heading--inline">
+                <h2 class="section-title section-title--small">Reflection prompts</h2>
+              </div>
+              <div class="prompt-list">
+                <button type="button" class="surface-card prompt-card" data-modal-title="Reflection prompt" data-modal-message="What felt steady today, even if the day itself did not?">
+                  <span class="prompt-card__icon" style="--orb-from: #eed6c6; --orb-to: #ab7861;" aria-hidden="true"></span>
+                  <span class="prompt-card__text">What felt steady today, even if the day itself did not?</span>
+                </button>
+                <button type="button" class="surface-card prompt-card" data-modal-title="Reflection prompt" data-modal-message="Where do I need softness from myself this week?">
+                  <span class="prompt-card__icon" style="--orb-from: #ebd7de; --orb-to: #95617d;" aria-hidden="true"></span>
+                  <span class="prompt-card__text">Where do I need softness from myself this week?</span>
+                </button>
+              </div>
+            </section>
+
+            <article class="surface-card empty-state">
+              <p class="meta-kicker">Saved moments</p>
+              <h2 class="section-title section-title--small">Nothing pinned yet</h2>
+              <p class="body-copy body-copy--small">
+                Your favorite reflections, goals, and gratitude notes can live here.
+              </p>
+            </article>
+          </div>
+
+          <button
+            type="button"
+            class="fab"
+            data-modal-title="New journal entry"
+            data-modal-message="Entry creation can be expanded into a private writing composer in the next prototype round."
+          >
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="M12 5.25v13.5"></path>
+              <path d="M5.25 12h13.5"></path>
+            </svg>
+            <span>New Entry</span>
+          </button>
+        </section>
+
+        <section class="screen screen--feature" data-screen="resources" aria-hidden="true">
+          <header class="feature-header">
+            <div class="feature-header__row">
+              <button type="button" class="back-button" data-back>
+                <span aria-hidden="true">&larr;</span>
+                Back
+              </button>
+            </div>
+
+            <div class="feature-header__copy">
+              <p class="eyebrow">Useful support</p>
+              <h1 class="screen-title">Resources</h1>
+              <button
+                type="button"
+                class="search-shell"
+                data-modal-title="Search resources"
+                data-modal-message="Resource search is shown as a prototype touchpoint on this page."
+              >
+                <span class="search-shell__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                    <circle cx="11" cy="11" r="5.5"></circle>
+                    <path d="m16 16 4 4"></path>
+                  </svg>
+                </span>
+                <span class="search-shell__text">Search support, guides, and services</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="screen__content screen__content--feature">
+            <div class="category-strip" aria-label="Resource categories">
+              <button type="button" class="soft-pill soft-pill--active" data-modal-title="Mental Health" data-modal-message="Category pages can be expanded in a later content iteration.">Mental Health</button>
+              <button type="button" class="soft-pill" data-modal-title="Crisis Support" data-modal-message="Category pages can be expanded in a later content iteration.">Crisis Support</button>
+              <button type="button" class="soft-pill" data-modal-title="Financial Help" data-modal-message="Category pages can be expanded in a later content iteration.">Financial Help</button>
+              <button type="button" class="soft-pill" data-modal-title="Legal Aid" data-modal-message="Category pages can be expanded in a later content iteration.">Legal Aid</button>
+              <button type="button" class="soft-pill" data-modal-title="Career Tools" data-modal-message="Category pages can be expanded in a later content iteration.">Career Tools</button>
+              <button type="button" class="soft-pill" data-modal-title="Parenting" data-modal-message="Category pages can be expanded in a later content iteration.">Parenting</button>
+              <button type="button" class="soft-pill" data-modal-title="Wellness" data-modal-message="Category pages can be expanded in a later content iteration.">Wellness</button>
+            </div>
+
+            <section class="resource-feature-row" aria-label="Featured resources">
+              <article class="surface-card resource-feature">
+                <div class="resource-feature__media">
+                  <img class="resource-feature__image" src="images/resources.jpg" alt="" />
+                </div>
+                <div class="resource-feature__copy">
+                  <p class="meta-kicker">Featured guide</p>
+                  <h2 class="section-title section-title--small">Building your personal support map</h2>
+                  <p class="body-copy body-copy--small">A simple way to organize care, community, and practical backup.</p>
+                </div>
+              </article>
+              <article class="surface-card resource-feature">
+                <div class="resource-feature__media">
+                  <img class="resource-feature__image" src="images/learn.jpg" alt="" />
+                </div>
+                <div class="resource-feature__copy">
+                  <p class="meta-kicker">Podcast pick</p>
+                  <h2 class="section-title section-title--small">Conversations that make room for nuance</h2>
+                  <p class="body-copy body-copy--small">Thoughtful listening for moments when clarity feels far away.</p>
+                </div>
+              </article>
+            </section>
+
+            <section class="resource-list" aria-label="Resources list">
+              <article class="surface-card resource-card">
+                <span class="resource-card__icon" style="--orb-from: #edd8cf; --orb-to: #a1715f;" aria-hidden="true"></span>
+                <div class="resource-card__copy">
+                  <h2 class="resource-card__title">Mindful Money Toolkit</h2>
+                  <p class="resource-card__description">
+                    Budgeting guides and transition planning for life changes and future goals.
+                  </p>
+                </div>
+                <button type="button" class="resource-card__link" data-modal-title="Mindful Money Toolkit" data-modal-message="External resources open as prototype previews in this experience.">
+                  Open
+                </button>
+              </article>
+
+              <article class="surface-card resource-card">
+                <span class="resource-card__icon" style="--orb-from: #ead8dd; --orb-to: #93617f;" aria-hidden="true"></span>
+                <div class="resource-card__copy">
+                  <h2 class="resource-card__title">Quiet Mind Directory</h2>
+                  <p class="resource-card__description">
+                    A curated directory of therapy, mental health, and support-centered reading.
+                  </p>
+                </div>
+                <button type="button" class="resource-card__link" data-modal-title="Quiet Mind Directory" data-modal-message="External resources open as prototype previews in this experience.">
+                  Open
+                </button>
+              </article>
+
+              <article class="surface-card resource-card">
+                <span class="resource-card__icon" style="--orb-from: #f0ddcf; --orb-to: #b17f64;" aria-hidden="true"></span>
+                <div class="resource-card__copy">
+                  <h2 class="resource-card__title">Career Reset Library</h2>
+                  <p class="resource-card__description">
+                    Practical career tools for change, re-entry, growth, and values-based decisions.
+                  </p>
+                </div>
+                <button type="button" class="resource-card__link" data-modal-title="Career Reset Library" data-modal-message="External resources open as prototype previews in this experience.">
+                  Open
+                </button>
+              </article>
+            </section>
+
+            <article class="surface-card support-card">
+              <p class="meta-kicker">Emergency support</p>
+              <h2 class="section-title section-title--small">Need urgent help?</h2>
+              <p class="body-copy body-copy--small">
+                This section can surface immediate support pathways, helplines, and safety planning
+                resources when a moment feels overwhelming.
+              </p>
+              <div class="button-row">
+                <button type="button" class="button button--primary button--compact" data-modal-title="Urgent support" data-modal-message="Emergency support actions can be expanded with region-specific pathways in a production build.">
+                  Get Support
+                </button>
+                <button type="button" class="button button--secondary button--compact" data-modal-title="Safety planning" data-modal-message="Safety planning can be expanded into a dedicated guided flow in a future version.">
+                  Safety Plan
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div id="coming-soon-modal" class="modal" hidden aria-hidden="true">
+          <button type="button" class="modal__scrim" data-close-modal aria-label="Close dialog"></button>
+          <section class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal__close" data-close-modal aria-label="Close dialog">
+              &times;
+            </button>
+            <p class="eyebrow">Tryn preview</p>
+            <h2 id="modal-title" class="section-title">Coming soon</h2>
+            <p id="modal-message" class="body-copy">
+              This section is coming soon.
+            </p>
+            <button type="button" class="button button--primary" data-close-modal>
+              Return
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
